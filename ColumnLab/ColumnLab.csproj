@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationIcon>ColumnLab.ico</ApplicationIcon>
+    <Product>列析 · Excel 列计算器</Product>
+    <Description>列析</Description>
+    <Version>1.1.0</Version>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ExcelDataReader" Version="3.9.0" />
+    <EmbeddedResource Include="Demo.xlsx" />
+    <EmbeddedResource Include="ExcelDataReader-LICENSE.txt" />
+    <InternalsVisibleTo Include="Checks" />
+  </ItemGroup>
+</Project>

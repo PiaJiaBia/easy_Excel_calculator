@@ -1,0 +1,27 @@
+.vs/
+.idea/
+*.user
+*.suo
+**/bin/
+**/obj/
+**/TestResults/
+/qa/
+/publish/
+/artifacts/
+~$*
+*.tmp
+*.log
+*.pfx
+*.snk
+.env
+.env.*
+
+# Keep only project fixtures under version control.
+*.xls
+*.xlsx
+*.xlsb
+*.xlsm
+!ColumnLab/Demo.xlsx
+!Checks/边界测试.xlsx
+!Checks/旧格式.xls
+!docs/rolling-var.xlsx

@@ -1,0 +1,79 @@
+<Window x:Class="ColumnLab.VarWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Style="{StaticResource Win}" Title="列析 · 计算 VaR" Width="570" Height="615" MinWidth="510" MinHeight="445" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Closing="CheckClose" PreviewKeyDown="Keys">
+ <Window.Resources>
+  <Style x:Key="Caption" TargetType="TextBlock">
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,7"/>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Height" Value="36"/><Setter Property="FontSize" Value="15"/>
+   <Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Padding" Value="10,0"/><Setter Property="MaxLength" Value="22"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+    <Border Background="White" CornerRadius="6" BorderThickness="1" BorderBrush="#CBD7DE" Name="Line">
+     <ScrollViewer Name="PART_ContentHost" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Line" Property="BorderBrush" Value="{StaticResource Green}"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Grid Background="White">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="24,20,24,6">
+   <Border CornerRadius="10" Background="{StaticResource Pale}" Width="42" Height="42" Margin="0,0,12,0">
+    <Path Stroke="{StaticResource Green}" HorizontalAlignment="Center" VerticalAlignment="Center" StrokeLineJoin="Round" StrokeThickness="2.1" Data="M0,17 L6,9 11,12 20,2 M12,2 H20 V10"/>
+   </Border>
+   <StackPanel>
+    <TextBlock FontSize="20" FontWeight="Bold" Text="计算 VaR"/>
+    <TextBlock Margin="0,3,0,0" Style="{StaticResource Note}" Text="历史模拟法  ·  用前 N 期的损失估计当期风险价值"/>
+   </StackPanel>
+  </DockPanel>
+  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+   <StackPanel Margin="24,14,24,10" x:Name="Fields">
+    <TextBlock Text="数据列" Style="{StaticResource Caption}"/>
+    <ComboBox x:Name="ColumnChoice" Height="36" SelectionChanged="ColumnChanged"/>
+    <TextBlock Text="输入类型" Style="{StaticResource Caption}" Margin="0,16,0,7"/>
+    <ComboBox x:Name="SourceKind" Height="36" SelectionChanged="ParametersChanged"/>
+    <Grid Margin="0,16,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <StackPanel>
+      <TextBlock Style="{StaticResource Caption}" Text="置信度"/>
+      <Grid>
+       <TextBox x:Name="Level" Text="95" TextChanged="ParametersChanged" Padding="10,0,34,0" ToolTip="大于 50 且小于 100，例如 95 或 99"/>
+       <TextBlock HorizontalAlignment="Right" IsHitTestVisible="False" Margin="0,0,13,0" Text="%" Style="{StaticResource Note}"/>
+      </Grid>
+     </StackPanel>
+     <StackPanel Grid.Column="2">
+      <TextBlock Style="{StaticResource Caption}" Text="滚动窗口"/>
+      <Grid>
+       <TextBox x:Name="Periods" Text="60" TextChanged="ParametersChanged" Padding="10,0,34,0"/>
+       <TextBlock HorizontalAlignment="Right" IsHitTestVisible="False" Margin="0,0,13,0" Text="期" Style="{StaticResource Note}"/>
+      </Grid>
+     </StackPanel>
+    </Grid>
+    <StackPanel Margin="0,16,0,0" x:Name="PrincipalField">
+     <TextBlock Text="本金（选填）" Style="{StaticResource Caption}"/>
+     <Grid>
+      <TextBox x:Name="Principal" TextChanged="ParametersChanged" MaxLength="28"/>
+      <TextBlock x:Name="Watermark" Style="{StaticResource Note}" Text="留空输出风险比例，填写后换算为金额" IsHitTestVisible="False" Margin="12,0,0,0"/>
+     </Grid>
+    </StackPanel>
+    <Border Background="#F0F8F5" CornerRadius="8" Margin="0,17,0,0" Padding="14,12">
+     <StackPanel>
+      <TextBlock x:Name="Summary" Foreground="#096E5E" FontWeight="SemiBold" TextWrapping="Wrap"/>
+      <TextBlock Name="Rule" Foreground="#425F5B" FontSize="13" Margin="0,5,0,0" TextWrapping="Wrap" LineHeight="20"/>
+     </StackPanel>
+    </Border>
+   </StackPanel>
+  </ScrollViewer>
+  <StackPanel Grid.Row="2">
+   <TextBlock x:Name="ErrorNote" Margin="24,0,24,10" Visibility="Collapsed" Foreground="#B6382C" TextWrapping="Wrap" FontSize="13"/>
+   <Border Padding="24,14" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}" Background="#F8FAFB">
+    <DockPanel>
+     <Button DockPanel.Dock="Right" x:Name="RunButton" Style="{StaticResource Primary}" Click="RunClick" Height="38" Width="146" Content="计算并添加列" IsDefault="True"/>
+     <Button DockPanel.Dock="Right" x:Name="CancelButton" Click="CancelClick" Margin="0,0,9,0" Height="38" Width="76" Content="取消"/>
+     <TextBlock x:Name="RowInfo" Style="{StaticResource Note}" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+   </Border>
+  </StackPanel>
+ </Grid>
+</Window>

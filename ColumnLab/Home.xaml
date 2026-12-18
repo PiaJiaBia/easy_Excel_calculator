@@ -1,0 +1,60 @@
+<UserControl x:Class="ColumnLab.Home" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid Margin="32,26,32,20">
+  <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Border Style="{StaticResource Card}" CornerRadius="16">
+   <Grid Margin="17">
+    <Rectangle RadiusX="11" RadiusY="11" Stroke="#A4CFC2" StrokeThickness="1.5" StrokeDashArray="5,4">
+     <Rectangle.Fill><LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1"><GradientStop Color="#F3FBF8"/><GradientStop Offset="1" Color="#FAFCFB"/></LinearGradientBrush></Rectangle.Fill>
+    </Rectangle>
+    <Rectangle Margin="3">
+     <Rectangle.Fill><DrawingBrush TileMode="Tile" ViewportUnits="Absolute" Viewport="0,0,22,22" ViewboxUnits="Absolute" Viewbox="0,0,22,22"><DrawingBrush.Drawing>
+      <GeometryDrawing Brush="#BFD8D1"><GeometryDrawing.Geometry><EllipseGeometry Center="11,11" RadiusX="1.05" RadiusY="1.05"/></GeometryDrawing.Geometry></GeometryDrawing>
+     </DrawingBrush.Drawing></DrawingBrush></Rectangle.Fill>
+     <Rectangle.OpacityMask><RadialGradientBrush Center="0.5,0.4" GradientOrigin="0.5,0.4" RadiusX=".53" RadiusY=".62"><GradientStop Color="#00000000"/><GradientStop Color="#A5000000" Offset=".7"/><GradientStop Color="#00000000" Offset="1"/></RadialGradientBrush></Rectangle.OpacityMask>
+    </Rectangle>
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,-16,0,0">
+     <Viewbox Height="157">
+      <Canvas Width="280" Height="160">
+       <Ellipse Width="186" Height="15" Canvas.Left="46" Canvas.Top="136" Fill="#DDEFE9"/>
+       <Rectangle Width="104" Height="111" RadiusX="14" RadiusY="14" Canvas.Top="23" Canvas.Left="91" Fill="#A3E3CB" RenderTransformOrigin=".5,.5"><Rectangle.RenderTransform><RotateTransform Angle="12"/></Rectangle.RenderTransform></Rectangle>
+       <Rectangle Width="108" Height="111" RadiusX="13" RadiusY="13" Canvas.Top="21" Canvas.Left="79" Stroke="#80BCAC" StrokeThickness="1.5" Fill="#FFFFFF"/>
+       <Path Fill="#087E68" Data="M79,51 V34 Q79,21 92,21 H174 Q187,21 187,34 V51 Z"/>
+       <Path Stroke="#B2E7D4" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M92,36 h8 M109,36 h8"/>
+       <Path Stroke="#C9DFDB" StrokeThickness="1.5" Data="M91,66 H175 M91,83 H175 M91,100 H175 M91,117 H175 M116,59 V121 M149,59 V121"/>
+       <Rectangle Canvas.Top="55" Canvas.Left="116" Width="33" Height="67" RadiusX="4" RadiusY="4" Fill="#D3F6E8" Stroke="#079675" StrokeThickness="2"/>
+       <Path Data="M125,67 h15 M125,82 h15 M125,97 h15 M125,111 h15" Stroke="#39AE91" StrokeThickness="3"/>
+       <Border Canvas.Left="167" Canvas.Top="77" Width="58" Height="55" Background="#123F40" CornerRadius="13">
+        <Path Fill="#ACF2D8" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M0,27 v-13 h7 v13 Z M11,27 V0 h7 v27 Z M22,27 V7 h7 v20 Z"/>
+       </Border>
+       <Path Data="M64,92 L96,106 83,110 92,125 85,129 76,114 67,124 Z" Fill="#1C4451" Stroke="White" StrokeThickness="2.5" StrokeLineJoin="Round"/>
+       <Path Stroke="#40BB97" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M52,44 h13 M58.5,37.5 v13 M226,37 h10 M231,32 v10"/>
+       <Ellipse Canvas.Left="238" Canvas.Top="108" Width="7" Height="7" Fill="#84DAC3"/>
+       <Ellipse Canvas.Left="37" Canvas.Top="77" Width="5" Height="5" Fill="#A8E3CC"/>
+      </Canvas>
+     </Viewbox>
+     <TextBlock FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,12,0,10" Text="将 Excel 文件拖到这里"/>
+     <TextBlock Foreground="{StaticResource Muted}" HorizontalAlignment="Center" Text="支持 .xlsx、.xls、.xlsm 和 .xlsb 文件"/>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,28,0,0">
+      <Button x:Name="Browse" Click="BrowseClick" Style="{StaticResource Primary}" Width="148" Height="44" FontSize="15" ToolTip="Ctrl + O"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8E5;"/><TextBlock VerticalAlignment="Center" Text="选择文件"/></StackPanel></Button>
+      <Button x:Name="Demo" Click="DemoClick" Width="130" Height="44" FontSize="15" Margin="12,0,0,0"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE80A;"/><TextBlock VerticalAlignment="Center" Text="统计示例"/></StackPanel></Button>
+      <Button x:Name="RiskDemo" Click="RiskDemoClick" Width="130" Height="44" FontSize="15" Margin="12,0,0,0" ToolTip="打开虚构收益率与净值数据，试算滚动 VaR"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE9D2;"/><TextBlock VerticalAlignment="Center" Text="VaR 示例"/></StackPanel></Button>
+     </StackPanel>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <UniformGrid Grid.Row="1" Rows="1" Margin="4,24,4,6">
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+   <Border CornerRadius="11" Background="#E0F0EC" Width="42" Height="42" Margin="0,0,12,0"><TextBlock Text="&#xE9F9;" FontFamily="Segoe MDL2 Assets" FontSize="19" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{StaticResource Green}"/></Border>
+   <StackPanel><TextBlock FontWeight="SemiBold" FontSize="15" Text="多列计算"/><TextBlock Text="点击列头，分别统计每列数据" Style="{StaticResource Note}" Margin="0,4,0,0"/></StackPanel>
+  </StackPanel>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+   <Border CornerRadius="11" Background="#E0F0EC" Width="42" Height="42" Margin="0,0,12,0"><TextBlock Text="&#xE8AB;" FontFamily="Segoe MDL2 Assets" FontSize="19" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{StaticResource Green}"/></Border>
+   <StackPanel><TextBlock FontWeight="SemiBold" FontSize="15" Text="调整格式"/><TextBlock Text="设置行列格式，或一键转置" Style="{StaticResource Note}" Margin="0,4,0,0"/></StackPanel>
+  </StackPanel>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+   <Border CornerRadius="11" Background="#E0F0EC" Width="42" Height="42" Margin="0,0,12,0"><TextBlock Text="&#xEDE1;" FontFamily="Segoe MDL2 Assets" FontSize="19" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{StaticResource Green}"/></Border>
+   <StackPanel><TextBlock FontWeight="SemiBold" FontSize="15" Text="保留结果"/><TextBlock Text="复制、导出 Excel 或保存记录" Style="{StaticResource Note}" Margin="0,4,0,0"/></StackPanel>
+  </StackPanel>
+  </UniformGrid>
+ </Grid>
+</UserControl>

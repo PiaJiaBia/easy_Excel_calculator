@@ -1,0 +1,143 @@
+<Window x:Class="ColumnLab.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:ColumnLab"
+ Title="列析 · Excel 列计算器" Width="1140" Height="782" MinWidth="972" MinHeight="638" WindowStartupLocation="CenterScreen"
+ Style="{StaticResource Win}" AllowDrop="True" PreviewDragOver="DragFiles" PreviewDragEnter="DragFiles" PreviewDragLeave="LeaveFiles" PreviewDrop="DropFile"
+ PreviewKeyDown="Shortcut" Closed="Shutdown">
+ <Grid Background="#F2F5F7">
+  <Grid x:Name="Surface">
+   <Grid.RowDefinitions><RowDefinition Height="68"/><RowDefinition/></Grid.RowDefinitions>
+   <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Background="White" Padding="24,0">
+    <DockPanel>
+     <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+      <Border CornerRadius="9" Width="35" Height="35" Background="{StaticResource Green}">
+       <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Rectangle Fill="White" Width="5" Height="12" VerticalAlignment="Bottom" RadiusX="1" RadiusY="1"/>
+        <Rectangle Fill="White" Width="5" Height="19" Margin="3,0" RadiusX="1" RadiusY="1"/>
+        <Rectangle Fill="#A3F1D7" Width="5" Height="15" VerticalAlignment="Bottom" RadiusX="1" RadiusY="1"/>
+       </StackPanel>
+      </Border>
+      <TextBlock FontWeight="Bold" FontSize="21" Text="列析" Margin="10,0,1,0" VerticalAlignment="Center"/>
+      <Border Style="{StaticResource Separator}"/>
+     </StackPanel>
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+      <Button x:Name="Help" Click="HelpClick" Style="{StaticResource Flat}" ><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE897;"/><TextBlock VerticalAlignment="Center" Text="使用说明"/></StackPanel></Button>
+      <Button x:Name="History" Click="HistoryClick" Style="{StaticResource Flat}" Margin="6,0,0,0"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE81C;"/><TextBlock VerticalAlignment="Center" Text="历史记录"/></StackPanel></Button>
+      <Button x:Name="Open" Click="OpenClick" Style="{StaticResource Primary}" Margin="14,0,0,0" ToolTip="打开文件  Ctrl + O" Visibility="Collapsed"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8E5;"/><TextBlock VerticalAlignment="Center" Text="打开文件"/></StackPanel></Button>
+     </StackPanel>
+     <Grid>
+      <TextBlock x:Name="Subtitle" VerticalAlignment="Center" Foreground="#536576" FontSize="15" Text="Excel 列计算器"/>
+      <StackPanel x:Name="BookBar" Visibility="Collapsed" Orientation="Horizontal">
+       <TextBlock Style="{StaticResource Icon}" Text="&#xE9F9;" Foreground="{StaticResource Green}"/>
+       <TextBlock x:Name="BookTitle" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" MaxWidth="348" TextTrimming="CharacterEllipsis"/>
+       <Button x:Name="CloseBook" Style="{StaticResource Flat}" ToolTip="关闭文件" Click="CloseBookClick" FontFamily="Segoe MDL2 Assets" FontSize="11" Height="29" Content="&#xE711;" Margin="5,0,0,0"/>
+      </StackPanel>
+     </Grid>
+    </DockPanel>
+   </Border>
+   <c:Home x:Name="Landing" Grid.Row="1"/>
+   <Grid x:Name="Workspace" Grid.Row="1" Margin="22,18,22,18" Visibility="Collapsed">
+    <Grid.RowDefinitions><RowDefinition MinHeight="214"/><RowDefinition Height="14"/><RowDefinition Height="225" MinHeight="168"/></Grid.RowDefinitions>
+    <Border Style="{StaticResource Card}">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="60"/><RowDefinition/><RowDefinition Height="41"/></Grid.RowDefinitions>
+      <DockPanel Margin="16,0">
+       <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <TextBlock x:Name="FormatTarget" Style="{StaticResource Note}" Text="行列格式" Margin="0,0,10,0"/>
+        <StackPanel Orientation="Horizontal" Name="FormatTools">
+         <Button Name="FormatMenu" Style="{StaticResource Small}" Height="34" Click="FormatMenuClick" ToolTip="选中列头或行号后，设置数据格式">
+          <StackPanel Orientation="Horizontal"><TextBlock Name="FormatName" MinWidth="65" Text="常规"/><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="10" VerticalAlignment="Center" Text="&#xE70D;"/></StackPanel>
+          <Button.ContextMenu>
+           <ContextMenu>
+            <MenuItem Header="常规" Tag="0" MinWidth="138" Padding="6" Click="FormatClick" />
+<MenuItem Header="数值" Tag="1" MinWidth="138" Padding="6" Click="FormatClick" />
+<MenuItem Header="百分比" Tag="2" MinWidth="138" Padding="6" Click="FormatClick" />
+<MenuItem Header="文本" Tag="3" MinWidth="138" Padding="6" Click="FormatClick" />
+<MenuItem Header="日期" Tag="4" MinWidth="138" Padding="6" Click="FormatClick" />
+           </ContextMenu>
+          </Button.ContextMenu>
+         </Button>
+         <Button x:Name="Less" Margin="7,0,0,0" Width="45" Height="34" Style="{StaticResource Small}" FontWeight="SemiBold" Content=".0−" ToolTip="减少一位小数" Click="DigitsClick"/>
+         <Button x:Name="More" Margin="4,0,0,0" Width="45" Height="34" Style="{StaticResource Small}" FontWeight="SemiBold" Content=".0+" ToolTip="增加一位小数" Click="DigitsClick"/>
+        </StackPanel>
+        <Button Name="Undo" FontFamily="Segoe MDL2 Assets" Style="{StaticResource Flat}" Content="&#xE7A7;" ToolTip="撤销上次格式修改  Ctrl + Z" Margin="4,0,0,0" Click="UndoClick"/>
+       </StackPanel>
+       <StackPanel Orientation="Horizontal">
+        <TextBlock Style="{StaticResource Note}" Text="工作表" Margin="0,0,9,0"/>
+        <ComboBox x:Name="Sheets" Width="136" SelectionChanged="SheetChanged"/>
+        <Border Style="{StaticResource Separator}"/>
+        <CheckBox x:Name="Header" IsChecked="True" Content="首行作列名" Click="HeaderClick"/>
+        <Button x:Name="Transpose" Click="TransposeClick" Style="{StaticResource Small}" Height="34" Margin="14,0,0,0" ToolTip="交换数据行与列，重选要统计的列"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8AB;"/><TextBlock VerticalAlignment="Center" Text="行列互换"/></StackPanel></Button>
+        <Button x:Name="CalculateVar" Click="VarClick" Style="{StaticResource Primary}" Height="34" Margin="9,0,0,0" ToolTip="使用过去 N 期数据，添加滚动 VaR 列"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE710;"/><TextBlock Text="计算 VaR"/></StackPanel></Button>
+       </StackPanel>
+      </DockPanel>
+      <Border Grid.Row="1" BorderBrush="#E5EBEF" BorderThickness="0,1">
+       <Grid>
+        <c:SheetGrid x:Name="Preview"/>
+        <TextBlock x:Name="EmptySheet" Text="当前工作表为空，请切换工作表" Style="{StaticResource Note}" HorizontalAlignment="Center" Visibility="Collapsed"/>
+       </Grid>
+      </Border>
+      <DockPanel Grid.Row="2" Margin="16,0,12,0">
+       <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <TextBlock x:Name="SelectionLabel" FontSize="13" Foreground="{StaticResource Green}" VerticalAlignment="Center"/>
+        <Button Name="ClearRows" Height="29" Margin="7,0,0,0" Style="{StaticResource Flat}" FontSize="13" Content="取消选行" Click="ClearRowsClick"/>
+        <Button Name="Clear" Height="29" Margin="7,0,0,0" Style="{StaticResource Flat}" FontSize="13" Content="清空选择" Click="ClearClick"/>
+        <Border Height="16" Style="{StaticResource Separator}" Margin="9,0,14,0"/>
+        <Button x:Name="ExportSheet" Style="{StaticResource Small}" Height="29" Click="ExportSheetClick" ToolTip="将当前工作表的所有值和新增列导出为新 Excel 文件  Ctrl + Shift + S" Foreground="{StaticResource Green}" BorderBrush="#AAD5C8">
+         <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xEDE1;"/><TextBlock Text="导出整表"/></StackPanel>
+        </Button>
+       </StackPanel>
+       <StackPanel Orientation="Horizontal">
+        <TextBlock Name="SizeInfo" Style="{StaticResource Note}"/>
+        <Border Style="{StaticResource Separator}" Height="13"/>
+        <TextBlock Style="{StaticResource Note}" Name="PickHint" Text="点击列头可多选计算，点击行号可设置整行格式" TextTrimming="CharacterEllipsis"/>
+       </StackPanel>
+      </DockPanel>
+     </Grid>
+    </Border>
+    <GridSplitter Grid.Row="1" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" Cursor="SizeNS">
+     <GridSplitter.Template><ControlTemplate TargetType="GridSplitter"><Grid Background="Transparent"><Border Width="40" Height="3" CornerRadius="1.5" Background="#CFD9DF"/></Grid></ControlTemplate></GridSplitter.Template>
+    </GridSplitter>
+    <Border Grid.Row="2" Style="{StaticResource Card}" Padding="0,0,0,5">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="62"/><RowDefinition/></Grid.RowDefinitions>
+      <DockPanel Margin="18,0,16,0">
+       <StackPanel Name="Actions" DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button x:Name="CopyResults" Click="CopyResultsClick" Style="{StaticResource Small}" ToolTip="单列复制数值，多列复制统计表  Ctrl + C"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8C8;"/><TextBlock VerticalAlignment="Center" Text="复制"/></StackPanel></Button>
+        <Button x:Name="SaveHistory" Click="SaveHistoryClick" Style="{StaticResource Small}" Margin="8,0"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE74E;"/><TextBlock VerticalAlignment="Center" Text="保存记录"/></StackPanel></Button>
+        <Button x:Name="Export" Click="ExportClick" Style="{StaticResource Small}" Height="33" FontSize="13" ToolTip="仅导出下方统计摘要  Ctrl + S"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xEDE1;"/><TextBlock VerticalAlignment="Center" Text="导出统计"/></StackPanel></Button>
+       </StackPanel>
+       <StackPanel Orientation="Horizontal">
+        <TextBlock FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" Text="列统计"/>
+        <Border Margin="18,0,0,0" Background="#F0F3F5" Padding="3" CornerRadius="8" VerticalAlignment="Center">
+         <StackPanel Name="Operations" Orientation="Horizontal">
+          <RadioButton Tag="0" Content="均值" Click="OperationClick" IsChecked="True"/>
+<RadioButton Tag="1" Content="求和" Click="OperationClick" />
+<RadioButton Tag="2" Content="中位数" Click="OperationClick" />
+<RadioButton Tag="3" Content="最大值" Click="OperationClick" />
+<RadioButton Tag="4" Content="最小值" Click="OperationClick" />
+<RadioButton Tag="5" Content="计数" Click="OperationClick" />
+         </StackPanel>
+        </Border>
+       </StackPanel>
+      </DockPanel>
+      <c:ResultsTable Grid.Row="1" x:Name="Results"/>
+     </Grid>
+    </Border>
+   </Grid>
+  </Grid>
+  <Border x:Name="DragPane" Visibility="Collapsed" Background="#E9E5F8F0" IsHitTestVisible="False" Margin="9" CornerRadius="12" BorderBrush="{StaticResource Green}" BorderThickness="2">
+   <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="25" FontWeight="Bold" Foreground="{StaticResource Green}" Text="松开鼠标，打开工作簿"/>
+  </Border>
+  <Grid x:Name="Loading" Visibility="Collapsed" Background="#6F203541">
+   <Border Style="{StaticResource Card}" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="34,24">
+    <StackPanel Width="246"><TextBlock Name="LoadText" Text="正在读取工作簿…" FontWeight="SemiBold" FontSize="17"/>
+     <ProgressBar Height="5" IsIndeterminate="True" Foreground="{StaticResource Green}" BorderThickness="0" Margin="0,18,0,16"/>
+     <Button Content="取消" Width="90" Click="CancelClick"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+  <Border Name="Toast" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,35" Background="#163E39" Padding="20,11" CornerRadius="9" Visibility="Collapsed" IsHitTestVisible="False">
+   <TextBlock Name="Message" TextWrapping="Wrap" MaxWidth="655" Foreground="White"/>
+  </Border>
+ </Grid>
+</Window>
